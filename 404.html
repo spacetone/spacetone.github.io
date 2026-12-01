@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Spacetone</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #0e162d;
+      --border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #101d3d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .code {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size: 1.6rem;
+    }
+    p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #04101f;
+      background: var(--cyan);
+      padding: 9px 16px;
+      border-radius: 9px;
+    }
+    .btn-outline {
+      color: var(--cyan);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="code">HTTP 404</span>
+    <h1>Page Not Found</h1>
+    <p>
+      The requested page does not exist on the Spacetone developer portal.
+    </p>
+    <div class="actions">
+      <a class="btn" href="/">Spacetone Home</a>
+      <a class="btn btn-outline" href="/daovert/">Daovert Portal</a>
+      <a class="btn btn-outline" href="/daovert/privacy-policy.html">Privacy Policy</a>
+    </div>
+  </main>
+</body>
+</html>

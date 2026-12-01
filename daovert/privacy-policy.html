@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Daovert</title>
+  <meta name="description" content="Privacy Policy for Daovert (dev.spacetone.daovert) on Android.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #0e162d;
+      --border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .nav {
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    .nav a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 1.85rem;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: top;
+    }
+    th {
+      background: rgba(0, 229, 255, 0.08);
+      color: #ffffff;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="nav">
+      <a href="./index.html">&larr; Back to Daovert Home</a>
+    </div>
+
+    <article class="card">
+      <h1>Privacy Policy for Daovert</h1>
+      <p class="updated">Last updated: December 1, 2026 &middot; Package ID: <code>dev.spacetone.daovert</code></p>
+
+      <p>
+        Daovert ("the Application") is a privacy-first multimedia conversion, preview, and direct downloader utility for Android.
+        We believe that your personal files and media belong to you. This Privacy Policy explains how Daovert handles local data, permissions, network requests, advertising, and in-app purchases.
+      </p>
+
+      <h2>1. On-Device Processing, Advertising &amp; In-App Purchases</h2>
+      <ul>
+        <li>
+          <strong>Zero Developer Analytics &amp; Local Media Processing:</strong>
+          Daovert does not operate developer analytics servers or upload your personal videos, audio files, or images to any cloud server. Media transcoding, previewing, image resizing, and metadata inspection run locally on your device (using Android Media3, dynamically linked FFmpeg 7.1, <code>libmpv</code>, and Android Graphics APIs). <code>WebViewNetwork</code> diagnostics write only local Android logs without URL paths or query strings.
+        </li>
+        <li>
+          <strong>Google AdMob &amp; Google UMP Consent:</strong>
+          Free features in Daovert are supported by <strong>Google Mobile Ads (AdMob)</strong>. Testing builds use Google's official Test IDs, whereas Production releases serve live ads and use <strong>Google User Messaging Platform (UMP)</strong> to obtain user consent where required (such as in the EEA/UK/CH) before requesting ads. When live ads are active, the Google Mobile Ads SDK may automatically collect and share <em>Advertising ID (<code>AD_ID</code>)</em>, <em>approximate location (derived from IP)</em>, <em>app interactions</em>, and <em>crash/diagnostic logs</em> for ad delivery, frequency capping, and fraud prevention in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>. Where applicable, you can review or withdraw ad consent anytime via <strong>Settings &rarr; About &amp; Legal &rarr; Privacy Options</strong>, or reset/delete your Advertising ID in Android system settings.
+        </li>
+        <li>
+          <strong>Google Play Billing (<code>Daovert Pro</code>):</strong>
+          Optional subscriptions (<code>daovert_pro_monthly</code>, <code>daovert_pro_yearly</code>) and lifetime upgrades (<code>daovert_pro_lifetime</code>) are processed securely through <strong>Google Play Billing</strong>. Daovert does not collect or store payment card numbers; Google Play handles billing and purchase verification.
+        </li>
+      </ul>
+
+      <h2>2. Permissions and Their Use</h2>
+      <p>The Application requests only the minimal permissions technically required for user-initiated operations:</p>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose &amp; Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+            <td>Used when you download a URL or open a page in the Downloader, update optional filter lists, verify Play Billing entitlements, or load AdMob/UMP consent &amp; ads. File conversion itself works offline.</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code><br>(<code>mediaProcessing</code> &amp; <code>dataSync</code>)</td>
+            <td>Ensures active media conversions (<code>mediaProcessing</code>) and large direct file downloads (<code>dataSync</code>) are not terminated prematurely by Android when you switch apps or lock your screen. A persistent progress notification is always displayed while active.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code> <em>(Android 13+)</em></td>
+            <td>Displays progress, completion, and error alerts for active conversion and download jobs in the system notification shade.</td>
+          </tr>
+          <tr>
+            <td>Storage Access Framework (SAF)</td>
+            <td>Daovert does <strong>not</strong> request broad storage permissions (such as <code>MANAGE_EXTERNAL_STORAGE</code> or <code>READ_MEDIA_*</code>). File and folder access is strictly isolated to documents and directory trees you explicitly select via Android's system picker.</td>
+          </tr>
+          <tr>
+            <td><code>AD_ID</code> <em>(Google Mobile Ads SDK)</em></td>
+            <td>Used by Google AdMob in Production builds for ad delivery, measurement, and fraud prevention subject to your consent and Android privacy settings.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>3. Data Storage and Retention</h2>
+      <ul>
+        <li>
+          <strong>Job Queue &amp; History:</strong> Details of queued and completed tasks (such as filename, output format, file size, and status) are stored locally on your device in a private SQLite/Room database. This database is never synced to external developer servers.
+        </li>
+        <li>
+          <strong>Local Entitlement &amp; Ad State Exclusions:</strong> Local entitlement and ad-access preferences (such as Billing cache and AdMob access counters) remain strictly on-device and are excluded from Android cloud backup and device-to-device transfer via Android backup and data extraction rules.
+        </li>
+        <li>
+          <strong>Temporary Cache &amp; User Deletion:</strong> Media conversions use private temporary cache files, with cleanup during completion, failure, and cancellation handling. Partial direct HTTP downloads may be retained for resume until deleted or cleared. You can delete job history and clear temporary cache anytime from the <strong>Queue</strong> and <strong>Settings</strong> screens.
+        </li>
+      </ul>
+
+      <h2>4. Children's Privacy</h2>
+      <p>
+        Daovert is not directed to children under 13 (or the equivalent minimum age in your jurisdiction) and does not knowingly collect personal information from children.
+      </p>
+
+      <h2>5. Third-Party Libraries &amp; LGPL-2.1+ Notices</h2>
+      <p>
+        Daovert is proprietary software. However, the Application dynamically links third-party open-source multimedia libraries—including <strong>FFmpeg 7.1</strong> and <strong>libmpv v0.39.0</strong>—under the <strong>GNU Lesser General Public License v2.1 or later (LGPL-2.1+)</strong> without GPL components. Full third-party attributions and corresponding source links are available inside the app under <strong>Settings &rarr; About &amp; Legal</strong> and at <a href="./lgpl-sources.html">Daovert LGPL-2.1+ Notices &amp; Sources</a>.
+      </p>
+
+      <h2>6. Contact and Inquiries</h2>
+      <p>If you have any questions, privacy requests, or LGPL compliance inquiries regarding Daovert, please contact:</p>
+      <ul>
+        <li><strong>Support Email:</strong> <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a></li>
+        <li><strong>Daovert Support Website:</strong> <a href="https://spacetone.github.io/daovert/">https://spacetone.github.io/daovert/</a> (Spacetone Developer Portal: <a href="https://spacetone.github.io/">https://spacetone.github.io/</a>)</li>
+      </ul>
+
+      <h2>7. Network Requests from the Downloader</h2>
+      <p>
+        Downloading a direct HTTP/HTTPS URL or inspecting a web page sends requests to the specified host and, as needed, its permitted redirects, player, playlist, and media hosts. User-selected pages may display third-party content, including ads. Those hosts can observe ordinary network metadata such as the device's IP address. Plain HTTP connections are unencrypted. Local media conversion itself does not require internet access.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

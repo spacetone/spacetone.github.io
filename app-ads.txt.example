@@ -1,0 +1,5 @@
+# Rename this file to app-ads.txt when switching AdMob to Live Production,
+# and replace pub-XXXXXXXXXXXXXXXX with your real AdMob Publisher ID from AdMob -> Account Settings.
+# Example:
+# google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

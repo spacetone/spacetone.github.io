@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daovert — On-Device Media Converter &amp; Downloader</title>
+  <meta name="description" content="Official support, privacy policy, and LGPL-2.1+ compliance portal for Daovert (dev.spacetone.daovert).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daovert — On-Device Media Converter &amp; Downloader">
+  <meta property="og:description" content="Official support, privacy policy, and LGPL-2.1+ compliance portal for Daovert (dev.spacetone.daovert).">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #0e162d;
+      --border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --green: #34d399;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #101d3d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #04101f;
+      background: var(--cyan);
+      padding: 9px 14px;
+      border-radius: 9px;
+      align-self: flex-start;
+    }
+    .btn:hover { opacity: 0.9; }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .info-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--cyan); }
+    .nav {
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+    .nav a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="nav">
+      <a href="../index.html">&larr; All Spacetone Projects</a>
+    </div>
+
+    <header>
+      <span class="badge">Android Utility &middot; dev.spacetone.daovert</span>
+      <h1>Daovert</h1>
+      <p class="subtitle">
+        Privacy-first multimedia converter (Video, Audio, Image), studio previewer, and direct HTTP/HTTPS &amp; HLS downloader for Android.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>Privacy Policy</h2>
+          <p>
+            Details on on-device media processing, Storage Access Framework (SAF), Google AdMob &amp; UMP consent, and Google Play Billing.
+          </p>
+        </div>
+        <a class="btn" href="./privacy-policy.html">Read Privacy Policy</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>LGPL-2.1+ Notices &amp; Sources</h2>
+          <p>
+            Third-party attributions, build recipes, and corresponding source code information for dynamically linked FFmpeg 7.1 and libmpv.
+          </p>
+        </div>
+        <a class="btn" href="./lgpl-sources.html">View LGPL Sources</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>Developer Support</h2>
+          <p>
+            Need help, want to report a bug, or have privacy / LGPL compliance inquiries? Reach the developer directly by email.
+          </p>
+        </div>
+        <a class="btn" href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
+      </article>
+    </section>
+
+    <section class="info-box">
+      <h2>Core Capabilities &amp; Transparency</h2>
+      <ul>
+        <li><strong>On-Device Media Conversion:</strong> Transcodes video (including animated GIF), audio, and images locally on your device via AndroidX Media3 and dynamically linked FFmpeg 7.1 without uploading personal media files.</li>
+        <li><strong>Studio Preview &amp; Trim:</strong> Inspects video and audio timelines directly on-device using <code>libmpv</code>.</li>
+        <li><strong>Scoped Storage (SAF):</strong> Operates strictly within files and folders explicitly selected via Android's Storage Access Framework.</li>
+        <li><strong>Direct &amp; HLS Downloader:</strong> Downloads user-entered direct HTTP/HTTPS media links and supported non-DRM HLS playlists.</li>
+        <li><strong>Monetization &amp; Consent:</strong> Free features are supported by Google AdMob with Google UMP privacy consent options; optional <code>Daovert Pro</code> upgrades are handled via Google Play Billing.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 Daovert &middot;
+      <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+      <a href="./lgpl-sources.html">LGPL-2.1+ Sources</a> &middot;
+      <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>

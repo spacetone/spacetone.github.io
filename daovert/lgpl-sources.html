@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LGPL-2.1+ Compliance &amp; Third-Party Notices — Daovert</title>
+  <meta name="description" content="Third-party open-source attributions and LGPL-2.1+ corresponding source notice for Daovert (dev.spacetone.daovert).">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #0e162d;
+      --border: rgba(0, 229, 255, 0.22);
+      --cyan: #00e5ff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .nav {
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    .nav a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 1.8rem;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: top;
+    }
+    th {
+      background: rgba(0, 229, 255, 0.08);
+      color: #ffffff;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="nav">
+      <a href="./index.html">&larr; Back to Daovert Home</a>
+    </div>
+
+    <article class="card">
+      <h1>Third-Party Notices &amp; LGPL-2.1+ Sources</h1>
+      <p class="muted">
+        Daovert (<code>dev.spacetone.daovert</code>) is proprietary software. Compiled Android distributions dynamically link open-source native multimedia shared libraries (<code>arm64-v8a</code>) under LGPL-2.1-or-later alongside permissive third-party components.
+      </p>
+
+      <h2>1. LGPL-2.1+ Dynamic Linking &amp; Relinking Rights</h2>
+      <ul>
+        <li>
+          <strong>FFmpeg 7.1</strong> (configured without <code>--enable-gpl</code>, <code>--enable-version3</code>, or <code>--enable-nonfree</code>) and <strong>libmpv v0.39.0</strong> (configured with <code>-Dgpl=false</code>) are built and distributed as dynamically linked <code>.so</code> shared libraries under <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt" target="_blank" rel="noopener noreferrer">LGPL-2.1-or-later</a>.
+        </li>
+        <li>
+          In accordance with <strong>LGPL-2.1 Section 6</strong>, end-user terms do not prohibit reverse engineering or modification solely for debugging or relinking the dynamically linked LGPL shared libraries bundled in the APK/AAB package.
+        </li>
+        <li>
+          <strong>Build Recipe &amp; Thin JNI Glue:</strong>
+          <ul>
+            <li><a href="./lgpl/build_ffmpeg_libmpv.py">lgpl/build_ffmpeg_libmpv.py</a> (exact pinned NDK r27c cross-compile recipe)</li>
+            <li><a href="./lgpl/ffmpeg_jni.c">lgpl/ffmpeg_jni.c</a> &amp; <a href="./lgpl/CMakeLists.txt">lgpl/CMakeLists.txt</a></li>
+          </ul>
+        </li>
+        <li>
+          <strong>Corresponding Source Archives:</strong>
+          Tagged upstream archives and patched build bundles (e.g., tag <code>daovert-lgpl-v1.0</code>) are published via <a href="https://github.com/spacetone/spacetone.github.io/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, or can be requested anytime by emailing <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>.
+        </li>
+      </ul>
+
+      <h2>2. Bundled Native Libraries (<code>arm64-v8a</code>)</h2>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Version / Tag</th>
+            <th>License</th>
+            <th>Upstream Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FFmpeg</strong> (<code>libav*</code>, <code>libsw*</code>, <code>libffmpeg_exec.so</code>, <code>libffmpeg_inproc.so</code>)</td>
+            <td><code>n7.1</code> (LGPL build with <code>--enable-mediacodec --enable-jni</code>)</td>
+            <td><strong>LGPL-2.1-or-later</strong></td>
+            <td><a href="https://github.com/FFmpeg/FFmpeg/tree/n7.1" target="_blank" rel="noopener noreferrer">github.com/FFmpeg/FFmpeg (n7.1)</a></td>
+          </tr>
+          <tr>
+            <td><strong>mpv / libmpv</strong> (<code>libmpv.so</code>)</td>
+            <td><code>v0.39.0</code> (<code>-Dgpl=false</code>)</td>
+            <td><strong>LGPL-2.1-or-later</strong></td>
+            <td><a href="https://github.com/mpv-player/mpv/tree/v0.39.0" target="_blank" rel="noopener noreferrer">github.com/mpv-player/mpv (v0.39.0)</a></td>
+          </tr>
+          <tr>
+            <td><strong>libplacebo</strong> (statically linked into <code>libmpv</code>)</td>
+            <td><code>v7.349.0</code></td>
+            <td><strong>LGPL-2.1-or-later</strong></td>
+            <td><a href="https://code.videolan.org/videolan/libplacebo/-/tree/v7.349.0" target="_blank" rel="noopener noreferrer">code.videolan.org/videolan/libplacebo</a></td>
+          </tr>
+          <tr>
+            <td><strong>FriBidi</strong> (statically linked into <code>libmpv</code>)</td>
+            <td><code>v1.0.15</code></td>
+            <td><strong>LGPL-2.1-or-later</strong></td>
+            <td><a href="https://github.com/fribidi/fribidi/tree/v1.0.15" target="_blank" rel="noopener noreferrer">github.com/fribidi/fribidi</a></td>
+          </tr>
+          <tr>
+            <td><strong>LAME</strong> (<code>libmp3lame</code>, statically linked into FFmpeg)</td>
+            <td><code>3.100</code></td>
+            <td><strong>LGPL-2.0-or-later</strong></td>
+            <td><a href="https://downloads.sourceforge.net/project/lame/" target="_blank" rel="noopener noreferrer">sourceforge.net/project/lame</a></td>
+          </tr>
+          <tr>
+            <td><strong>FreeType</strong> (statically linked into <code>libmpv</code>)</td>
+            <td><code>VER-2-13-3</code></td>
+            <td><strong>FTL (FreeType License)</strong> / GPL-2.0-or-later</td>
+            <td><a href="https://gitlab.freedesktop.org/freetype/freetype/-/tree/VER-2-13-3" target="_blank" rel="noopener noreferrer">gitlab.freedesktop.org/freetype/freetype</a></td>
+          </tr>
+          <tr>
+            <td><strong>OpenH264</strong> (statically linked into FFmpeg)</td>
+            <td><code>v2.5.0</code></td>
+            <td><strong>BSD-2-Clause</strong></td>
+            <td><a href="https://github.com/cisco/openh264/tree/v2.5.0" target="_blank" rel="noopener noreferrer">github.com/cisco/openh264</a></td>
+          </tr>
+          <tr>
+            <td><strong>libvpx</strong></td>
+            <td><code>v1.14.1</code></td>
+            <td><strong>BSD-3-Clause</strong></td>
+            <td><a href="https://chromium.googlesource.com/webm/libvpx" target="_blank" rel="noopener noreferrer">webm/libvpx</a></td>
+          </tr>
+          <tr>
+            <td><strong>libopus</strong></td>
+            <td><code>v1.5.2</code></td>
+            <td><strong>BSD-3-Clause</strong></td>
+            <td><a href="https://github.com/xiph/opus/tree/v1.5.2" target="_blank" rel="noopener noreferrer">github.com/xiph/opus</a></td>
+          </tr>
+          <tr>
+            <td><strong>libvorbis</strong></td>
+            <td><code>v1.3.7</code></td>
+            <td><strong>BSD-3-Clause</strong></td>
+            <td><a href="https://github.com/xiph/vorbis/tree/v1.3.7" target="_blank" rel="noopener noreferrer">github.com/xiph/vorbis</a></td>
+          </tr>
+          <tr>
+            <td><strong>libogg</strong></td>
+            <td><code>v1.3.5</code></td>
+            <td><strong>BSD-3-Clause</strong></td>
+            <td><a href="https://github.com/xiph/ogg/tree/v1.3.5" target="_blank" rel="noopener noreferrer">github.com/xiph/ogg</a></td>
+          </tr>
+          <tr>
+            <td><strong>libwebp</strong></td>
+            <td><code>v1.4.0</code></td>
+            <td><strong>BSD-3-Clause</strong></td>
+            <td><a href="https://chromium.googlesource.com/webm/libwebp" target="_blank" rel="noopener noreferrer">webm/libwebp</a></td>
+          </tr>
+          <tr>
+            <td><strong>libass</strong></td>
+            <td><code>0.17.3</code></td>
+            <td><strong>ISC</strong></td>
+            <td><a href="https://github.com/libass/libass/tree/0.17.3" target="_blank" rel="noopener noreferrer">github.com/libass/libass</a></td>
+          </tr>
+          <tr>
+            <td><strong>HarfBuzz</strong></td>
+            <td><code>10.1.0</code></td>
+            <td><strong>Old MIT</strong></td>
+            <td><a href="https://github.com/harfbuzz/harfbuzz/tree/10.1.0" target="_blank" rel="noopener noreferrer">github.com/harfbuzz/harfbuzz</a></td>
+          </tr>
+          <tr>
+            <td><strong>Android NDK <code>libc++_shared.so</code></strong></td>
+            <td>NDK <code>r27c</code></td>
+            <td><strong>Apache-2.0 with LLVM exception</strong></td>
+            <td><a href="https://developer.android.com/ndk" target="_blank" rel="noopener noreferrer">developer.android.com/ndk</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>3. FreeType License Attribution</h2>
+      <p>
+        Portions of this software are copyright &copy; 2024 The FreeType Project (<a href="https://www.freetype.org" target="_blank" rel="noopener noreferrer">www.freetype.org</a>). All rights reserved.
+      </p>
+
+      <h2>4. Kotlin / AndroidX / SDK Dependencies</h2>
+      <ul>
+        <li><strong>AndroidX</strong> (Core, Activity, Compose, Navigation, Lifecycle, Room, DataStore, Media3, WorkManager, ExifInterface, DocumentFile, HeifWriter) &mdash; Apache-2.0</li>
+        <li><strong>Coil</strong> (<code>coil-compose</code>, <code>coil-gif</code>, <code>coil-video</code>) &mdash; Apache-2.0</li>
+        <li><strong>libmpv Android AAR</strong> (<code>dev.jdtech.mpv:libmpv</code>) &mdash; MIT</li>
+        <li><strong>Kotlin Standard Library &amp; Coroutines</strong> &mdash; Apache-2.0</li>
+        <li><strong>Google Play Services &amp; Monetization SDKs</strong> (Google Mobile Ads <code>play-services-ads</code>, User Messaging Platform <code>user-messaging-platform</code>, Google Play Billing <code>billing-ktx</code>) &mdash; Google APIs / Android SDK Terms</li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>
