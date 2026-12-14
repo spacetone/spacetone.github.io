@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daovert — Convert Video, Audio &amp; Images On Your Phone. No Uploads.</title>
+  <title>Daovert v1.0.1 — Convert Video, Audio &amp; Images On Your Phone. No Uploads.</title>
   <meta name="description" content="Daovert is a privacy-first Android media converter: transcode video, audio and images, trim with a studio preview, and download direct links — entirely on-device, without uploading your files.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Daovert — On-Device Media Converter &amp; Downloader">
+  <meta property="og:title" content="Daovert v1.0.1 — On-Device Media Converter &amp; Downloader">
   <meta property="og:description" content="Convert video, audio and images entirely on your Android phone. No uploads, no accounts, no waiting on a server.">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:image" content="https://spacetone.github.io/daovert/assets/feature_graphic_1024x500.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daovert v1.0.1 — On-Device Media Converter &amp; Downloader">
+  <meta name="twitter:image" content="https://spacetone.github.io/daovert/assets/feature_graphic_1024x500.png">
+  <link rel="icon" type="image/png" href="./assets/ic_launcher_512x512.png">
+  <link rel="apple-touch-icon" href="./assets/ic_launcher_512x512.png">
   <style>
     :root{
       --bg:#060a17; --surface:#0c1429; --surface2:#101b38;
@@ -26,55 +31,68 @@
       color:var(--text);line-height:1.65;min-height:100vh}
     a{color:var(--cyan)}
     .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.92rem}
-    nav .brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.02em}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.92rem;gap:14px;flex-wrap:wrap}
+    nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.02em}
+    nav .brand img{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,229,255,.4)}
     nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-    nav .links a{color:var(--muted);text-decoration:none;margin-left:20px}
+    nav .links{display:flex;flex-wrap:wrap;gap:18px}
+    nav .links a{color:var(--muted);text-decoration:none}
     nav .links a:hover{color:#fff}
-    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:44px 0 64px}
-    @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:20px}}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:36px 0 56px}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:16px}}
+    .hero-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .hero-icon{width:56px;height:56px;border-radius:14px;border:1px solid rgba(0,229,255,.45);
+      box-shadow:0 8px 24px rgba(0,229,255,.20);flex:none;object-fit:cover;background:#070d1c}
     .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
       color:var(--cyan);background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.35);
-      padding:5px 12px;border-radius:999px;margin-bottom:18px}
-    h1{margin:0 0 16px;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.12;color:#fff}
+      padding:5px 12px;border-radius:999px}
+    h1{margin:0 0 16px;font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.12;color:#fff}
     h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
     .lead{color:var(--muted);font-size:1.08rem;margin:0 0 8px;max-width:34rem}
     .lead-id{color:var(--muted);font-size:.95rem;margin:0 0 28px;max-width:34rem}
-    .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
     .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:1rem;color:#04101f;
-      background:var(--grad);padding:14px 26px;border-radius:12px;box-shadow:0 10px 30px rgba(0,229,255,.25)}
+      background:var(--grad);padding:13px 24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,229,255,.25)}
     .btn:hover{opacity:.92}
     .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+    .btn-ghost:hover{border-color:rgba(0,229,255,.5);opacity:1}
     .meta{color:var(--muted);font-size:.88rem}
-    .meta a{color:var(--muted)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .meta a{color:var(--cyan)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
     .chip{font-size:.82rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.02)}
     .chip b{color:#fff;font-weight:600}
-    /* phone mockup */
-    .phone{width:min(300px,80vw);margin:0 auto;aspect-ratio:393/840;max-height:600px;
-      background:#0a1122;border:1px solid rgba(0,229,255,.35);border-radius:38px;padding:14px;
-      box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02),0 0 60px rgba(139,92,246,.25);
-      display:flex;flex-direction:column;gap:12px;overflow:hidden}
-    .phone .notch{width:90px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);margin:2px auto 6px}
-    .phone .app-title{font-weight:800;color:#fff;font-size:1.05rem}
-    .phone .app-sub{color:var(--muted);font-size:.72rem;margin-top:-8px}
-    .tile{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px}
-    .tile .t{font-weight:700;color:#fff;font-size:.9rem}
-    .tile .d{color:var(--muted);font-size:.74rem}
-    .tile.hot{border-color:rgba(0,229,255,.55);background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(139,92,246,.14))}
-    .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
-    .bar i{display:block;height:100%;width:72%;background:var(--grad);border-radius:99px}
-    .row{display:flex;gap:10px}.row .tile{flex:1}
-    .pill{display:inline-block;font-size:.68rem;font-weight:700;color:#04101f;background:var(--cyan);
-      border-radius:999px;padding:2px 9px;margin-top:8px}
-    .pill.v{background:var(--violet);color:#fff}
-    .phone .spacer{flex:1}
-    .tabbar{display:flex;justify-content:space-around;color:var(--muted);font-size:.66rem;
-      border-top:1px solid var(--border);padding-top:10px}
-    .tabbar b{color:var(--cyan)}
+    /* Real device showcase frame in hero */
+    .hero-device{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .phone{width:min(300px,82vw);margin:0 auto;background:#070c1a;border:1px solid rgba(0,229,255,.38);
+      border-radius:34px;padding:10px;
+      box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 5px rgba(255,255,255,.02),0 0 60px rgba(139,92,246,.24)}
+    .phone img{width:100%;height:auto;aspect-ratio:786/1680;border-radius:25px;display:block;object-fit:cover;cursor:pointer}
+    .hero-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+    .hero-tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:999px;
+      padding:4px 11px;font-size:.76rem;font-weight:600;cursor:pointer}
+    .hero-tab.active,.hero-tab:hover{color:#04101f;background:var(--cyan);border-color:var(--cyan)}
     section{padding:34px 0}
     h2.sec{font-size:1.7rem;color:#fff;margin:0 0 8px}
-    p.sec-sub{color:var(--muted);margin:0 0 26px;max-width:42rem}
+    p.sec-sub{color:var(--muted);margin:0 0 24px;max-width:46rem}
+    /* Demo Video Showcase */
+    .demo-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;
+      box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .video-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(0,229,255,.22);
+      background:#040711;aspect-ratio:16/9}
+    .video-wrap video{width:100%;height:100%;display:block;object-fit:contain;background:#040711}
+    .demo-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      margin-top:14px;font-size:.88rem;color:var(--muted)}
+    /* Screenshot Gallery */
+    .shots-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(185px,205px);gap:14px;
+      overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;
+      scrollbar-color:rgba(0,229,255,.45) var(--surface)}
+    .shot-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px;
+      scroll-snap-align:start;cursor:pointer;text-align:left;color:inherit;font:inherit;
+      transition:border-color .18s,transform .18s}
+    .shot-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+    .shot-card img{width:100%;height:auto;aspect-ratio:786/1680;border-radius:11px;display:block;object-fit:cover;background:#050914}
+    .shot-title{margin-top:9px;font-size:.88rem;font-weight:700;color:#fff}
+    .shot-sub{font-size:.76rem;color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
     .card .ico{font-size:1.5rem;line-height:1;margin-bottom:12px}
@@ -93,20 +111,39 @@
     .download{text-align:center;background:var(--surface);border:1px solid var(--border);
       border-radius:18px;padding:36px 24px}
     .download h2{margin:0 0 8px;color:#fff;font-size:1.6rem}
-    .download p{color:var(--muted);margin:0 auto 22px;max-width:36rem}
+    .download p{color:var(--muted);margin:0 auto 20px;max-width:38rem}
+    .checksum-box{max-width:660px;margin:16px auto 0;padding:10px 14px;border-radius:10px;
+      background:rgba(4,10,24,.75);border:1px solid rgba(0,229,255,.18);
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted);word-break:break-all}
     details{background:var(--surface);border:1px solid var(--border);border-radius:14px;
       padding:16px 20px;margin-bottom:12px}
     summary{cursor:pointer;font-weight:600;color:#fff}
     details p{color:var(--muted);margin:10px 0 0;font-size:.95rem}
     footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.88rem}
     footer a{color:var(--muted)}
+    /* Lightbox modal */
+    .lightbox{position:fixed;inset:0;background:rgba(4,8,18,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+    .lightbox.open{display:flex}
+    .lightbox-inner{max-width:440px;width:100%;background:var(--surface);border:1px solid rgba(0,229,255,.45);
+      border-radius:18px;padding:14px;text-align:center}
+    .lightbox-inner img{max-height:76vh;width:auto;max-width:100%;border-radius:11px;display:block;margin:0 auto}
+    .lightbox-cap{margin:10px 0 4px;font-weight:700;color:#fff;font-size:.96rem}
+    .lightbox-bar{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+    .lightbox-btn{background:rgba(0,229,255,.14);border:1px solid var(--border);color:var(--cyan);
+      border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer}
+    .lightbox-btn:hover{background:rgba(0,229,255,.26)}
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="./index.html">Dao<span>vert</span></a>
+      <a class="brand" href="./index.html">
+        <img src="./assets/ic_launcher_512x512.png" alt="" width="30" height="30">
+        <span>Dao<span>vert</span></span>
+      </a>
       <div class="links">
+        <a href="#demo">Demo</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
         <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
@@ -116,51 +153,100 @@
 
     <header class="hero">
       <div>
-        <span class="badge">Android · On-Device · No Uploads</span>
+        <div class="hero-brand">
+          <img class="hero-icon" src="./assets/ic_launcher_512x512.png" alt="Daovert app icon" width="56" height="56">
+          <span class="badge">Android · v1.0.1 · On-Device · No Uploads</span>
+        </div>
         <h1>Convert video, audio &amp; images <span class="grad">right on your phone.</span></h1>
         <p class="lead">Daovert transcodes your media locally with FFmpeg — no uploading personal files to a stranger's server, no accounts, no waiting in a queue. Pick a file, pick a preset, done.</p>
         <p class="lead-id">Konversi video, audio, dan gambar langsung di HP Android kamu — tanpa upload, tanpa akun, file tetap di perangkatmu.</p>
         <div class="cta">
-          <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">⬇ Download APK — v1.0</a>
-          <a class="btn btn-ghost" href="#features">See features</a>
+          <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0.1/Daovert-v1.0.1-direct-arm64-v8a.apk">⬇ Download APK — v1.0.1</a>
+          <a class="btn btn-ghost" href="#demo">▶ Watch demo</a>
+          <a class="btn btn-ghost" href="#screenshots">Screenshots</a>
         </div>
-        <p class="meta">Official signed <code>direct</code> release · arm64-v8a · Android 12+ · 21.58 MB ·
-          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 checksum</a></p>
+        <p class="meta">Official signed <code>direct</code> release · v1.0.1 (build 2) · arm64-v8a · Android 12+ · 21.59 MB ·
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0.1" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 checksum</a></p>
         <div class="chips">
           <span class="chip"><b>100% on-device</b> conversion</span>
-          <span class="chip"><b>FFmpeg 7.1</b> engine</span>
+          <span class="chip"><b>FFmpeg 7.1</b> + Media3</span>
+          <span class="chip"><b>libmpv</b> Trim Studio</span>
           <span class="chip"><b>Pro tools</b> via Unity Ads</span>
-          <span class="chip"><b>No account</b> needed</span>
         </div>
       </div>
 
-      <div class="phone" aria-hidden="true">
-        <div class="notch"></div>
-        <div class="app-title">Daovert</div>
-        <div class="app-sub">Convert locally. Nothing leaves this phone.</div>
-        <div class="tile hot">
-          <div class="t">🎬 Video Converter</div>
-          <div class="d">MP4 · WebM · GIF · compress for chat apps</div>
-          <div class="bar"><i></i></div>
-          <span class="pill">Converting on-device… 72%</span>
+      <div class="hero-device">
+        <div class="phone">
+          <img id="hero-screen" src="./assets/screenshots/01-home-dock.webp" alt="Daovert Android app preview" width="786" height="1680">
         </div>
-        <div class="row">
-          <div class="tile"><div class="t">🎵 Audio</div><div class="d">Video → MP3 / M4A</div></div>
-          <div class="tile"><div class="t">🖼️ Image</div><div class="d">Resize · WebP · JPG</div></div>
+        <div class="hero-tabs" aria-label="Switch preview screen">
+          <button type="button" class="hero-tab active" data-src="./assets/screenshots/01-home-dock.webp" data-alt="Daovert Home Dock">Home</button>
+          <button type="button" class="hero-tab" data-src="./assets/screenshots/02-transcode-matrix.webp" data-alt="Daovert Transcode Matrix">Matrix</button>
+          <button type="button" class="hero-tab" data-src="./assets/screenshots/04-trim-studio.webp" data-alt="Daovert Trim Studio">Trim Studio</button>
+          <button type="button" class="hero-tab" data-src="./assets/screenshots/06-pipeline-queue.webp" data-alt="Daovert Pipeline Queue">Queue</button>
         </div>
-        <div class="tile">
-          <div class="t">✂️ Studio Preview &amp; Trim</div>
-          <div class="d">Scrub the timeline, set in/out points</div>
-          <span class="pill v">libmpv preview</span>
-        </div>
-        <div class="tile">
-          <div class="t">⬇️ Downloader</div>
-          <div class="d">Direct HTTP/HTTPS &amp; HLS links</div>
-        </div>
-        <div class="spacer"></div>
-        <div class="tabbar"><b>Home</b><span>Convert</span><span>Queue</span><span>Settings</span></div>
       </div>
     </header>
+
+    <section id="demo">
+      <h2 class="sec">Video demo showcase</h2>
+      <p class="sec-sub">Real on-device walkthrough captured on Android (1080p · 60fps): Video transcode, interactive Trim Studio handle scrubbing, Audio/Image conversion, Capture Stream, and Pipeline Queue.</p>
+      <div class="demo-box">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="./assets/feature_graphic_1024x500.png">
+            <source src="./assets/daovert_demo_showcase_1080p.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. You can
+            <a href="./assets/daovert_demo_showcase_1080p.mp4">download the MP4 demo video</a>.
+          </video>
+        </div>
+        <div class="demo-foot">
+          <span>FFmpeg 7.1 + Media3 + libmpv Trim Studio running offline on-device.</span>
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0.1/daovert_demo_showcase_1080p.mp4">⬇ Download Demo MP4 (4.86 MB)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2 class="sec">App screenshots</h2>
+      <p class="sec-sub">Click any screenshot to inspect full size, or <a href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0.1/daovert-v1.0.1-screenshots.zip">download the full-res PNG pack</a>.</p>
+      <div class="shots-rail">
+        <button type="button" class="shot-card" data-full="./assets/screenshots/01-home-dock.webp" data-title="Home Dock — Quick Launch &amp; Tool Hub">
+          <img src="./assets/screenshots/01-home-dock.webp" alt="Daovert Home Dock screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Home Dock</div>
+          <div class="shot-sub">Video, Audio, Image &amp; Labs</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/02-transcode-matrix.webp" data-title="Transcode Matrix — Formats &amp; Presets">
+          <img src="./assets/screenshots/02-transcode-matrix.webp" alt="Daovert Transcode Matrix screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Transcode Matrix</div>
+          <div class="shot-sub">MP4, WebM, MKV, MOV &amp; GIF</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/03-studio-preview.webp" data-title="Video Studio — Hardware &amp; FFmpeg Controls">
+          <img src="./assets/screenshots/03-studio-preview.webp" alt="Daovert Video Studio screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Video Studio</div>
+          <div class="shot-sub">Media3 &amp; FFmpeg 7.1 options</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/04-trim-studio.webp" data-title="Trim Studio — libmpv Precision Timeline Handles">
+          <img src="./assets/screenshots/04-trim-studio.webp" alt="Daovert Trim Studio screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Trim Studio</div>
+          <div class="shot-sub">Start/End handles &amp; zoom</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/05-capture-stream.webp" data-title="Capture Stream — Direct HTTP/HTTPS &amp; HLS Downloader">
+          <img src="./assets/screenshots/05-capture-stream.webp" alt="Daovert Capture Downloader screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Capture Stream</div>
+          <div class="shot-sub">Direct links &amp; non-DRM HLS</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/06-pipeline-queue.webp" data-title="Pipeline Queue — Background Foreground-Service Progress">
+          <img src="./assets/screenshots/06-pipeline-queue.webp" alt="Daovert Pipeline Queue screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">Pipeline Queue</div>
+          <div class="shot-sub">Live transcode &amp; batch jobs</div>
+        </button>
+        <button type="button" class="shot-card" data-full="./assets/screenshots/07-system-config.webp" data-title="System Config — Storage, Codecs &amp; Legal Notices">
+          <img src="./assets/screenshots/07-system-config.webp" alt="Daovert System Config screenshot" loading="lazy" width="786" height="1680">
+          <div class="shot-title">System Config</div>
+          <div class="shot-sub">SAF directory &amp; engine info</div>
+        </button>
+      </div>
+    </section>
 
     <section id="features">
       <h2 class="sec">Everything a converter site does — minus the upload</h2>
@@ -173,7 +259,7 @@
         <article class="card"><div class="ico">🖼️</div><h3>Image tools</h3>
           <p>Resize and re-encode images to modern formats like WebP without a single upload.</p></article>
         <article class="card"><div class="ico">✂️</div><h3>Studio preview &amp; trim</h3>
-          <p>Inspect video and audio timelines on-device with libmpv and trim exactly the part you need.</p></article>
+          <p>Inspect video and audio timelines on-device with libmpv and trim exactly the part you need — fixed in v1.0.1 for smooth handle dragging even when zoomed.</p></article>
         <article class="card"><div class="ico">⬇️</div><h3>Direct &amp; HLS downloader</h3>
           <p>Download user-entered direct HTTP/HTTPS media links and supported non-DRM HLS playlists.</p></article>
         <article class="card"><div class="ico">🗂️</div><h3>Queue &amp; batch</h3>
@@ -204,23 +290,31 @@
       </div>
     </section>
 
-    <section>
+    <section id="download">
       <div class="download">
-        <h2>Get Daovert v1.0</h2>
-        <p>Free direct APK for arm64 Android 12+ phones (21.58 MB). Pro tools are unlocked by watching Unity Ads — no payment, no account.</p>
-        <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">⬇ Download APK (v1.0)</a>
-        <p class="meta" style="margin-top:14px">Verify your download with the
-          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">SHA-256 checksum in the release notes</a>.</p>
+        <h2>Get Daovert v1.0.1</h2>
+        <p>Free direct APK for arm64 Android 12+ phones (21.59 MB). Pro tools are unlocked via Unity Ads — no payment, no account.</p>
+        <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0.1/Daovert-v1.0.1-direct-arm64-v8a.apk">⬇ Download APK (v1.0.1)</a>
+        <div class="checksum-box">
+          APK File SHA-256: 3534de4c4b0deb90fde5f378f93c93bb11e1211c65b7caa22983c79f8d986289<br>
+          Signing Cert SHA-256: e6ffca97e0bc47b8651666bedac5be26271f68c74d0763fb273e212acd458032
+        </div>
+        <p class="meta" style="margin-top:14px">
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0.1" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA256SUMS.txt</a> ·
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0.1/daovert-v1.0.1-screenshots.zip">Screenshots ZIP</a>
+        </p>
       </div>
     </section>
 
     <section id="faq">
       <h2 class="sec">FAQ</h2>
       <p class="sec-sub">Short answers, no fine print.</p>
+      <details open><summary>What's new in v1.0.1?</summary>
+        <p>Fixed Trim Studio start/end timeline handle dragging so scrubbing works reliably at both 1.0x and zoomed (1.5x+) timeline scales, refined Play/Direct distribution UI badges, and published live demo &amp; screenshot assets.</p></details>
       <details><summary>Does Daovert upload my files?</summary>
         <p>No. Conversion, preview, and trimming all run on your device. The only network activity is ads/consent and downloads you explicitly start.</p></details>
       <details><summary>Why install an APK instead of Google Play?</summary>
-        <p>The direct build unlocks Pro tools through Unity Ads without Play Billing. It is signed by the developer — verify the SHA-256 checksum in the release notes before installing.</p></details>
+        <p>The direct build unlocks Pro tools through Unity Ads without Play Billing. It is signed by the developer — verify the SHA-256 checksum above or in the release notes before installing.</p></details>
       <details><summary>Which phones are supported?</summary>
         <p>Android 12 or newer on arm64-v8a devices, which covers nearly all modern Android phones.</p></details>
       <details><summary>Is FFmpeg used legally?</summary>
@@ -237,5 +331,67 @@
       <a href="../index.html">All Spacetone Projects</a>
     </footer>
   </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <div id="lb-cap" class="lightbox-cap"></div>
+      <div class="lightbox-bar">
+        <button type="button" id="lb-prev" class="lightbox-btn">← Prev</button>
+        <button type="button" id="lb-close" class="lightbox-btn">Close</button>
+        <button type="button" id="lb-next" class="lightbox-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var heroImg = document.getElementById('hero-screen');
+      var heroTabs = Array.prototype.slice.call(document.querySelectorAll('.hero-tab'));
+      heroTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          heroTabs.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          heroImg.src = btn.getAttribute('data-src');
+          heroImg.alt = btn.getAttribute('data-alt');
+        });
+      });
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.shot-card'));
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCap = document.getElementById('lb-cap');
+      var current = 0;
+
+      function show(idx) {
+        current = (idx + cards.length) % cards.length;
+        var card = cards[current];
+        lbImg.src = card.getAttribute('data-full');
+        lbImg.alt = card.getAttribute('data-title');
+        lbCap.textContent = card.getAttribute('data-title');
+        lb.classList.add('open');
+      }
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener('click', function () { show(idx); });
+      });
+      heroImg.addEventListener('click', function () {
+        var curSrc = heroImg.getAttribute('src');
+        var idx = cards.findIndex(function (c) { return c.getAttribute('data-full') === curSrc; });
+        show(idx >= 0 ? idx : 0);
+      });
+
+      document.getElementById('lb-prev').addEventListener('click', function () { show(current - 1); });
+      document.getElementById('lb-next').addEventListener('click', function () { show(current + 1); });
+      document.getElementById('lb-close').addEventListener('click', function () { lb.classList.remove('open'); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
