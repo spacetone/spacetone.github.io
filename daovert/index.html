@@ -3,216 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daovert — On-Device Media Converter &amp; Downloader</title>
-  <meta name="description" content="Official support, privacy policy, and LGPL-2.1+ compliance portal for Daovert (dev.spacetone.daovert).">
+  <title>Daovert — Convert Video, Audio &amp; Images On Your Phone. No Uploads.</title>
+  <meta name="description" content="Daovert is a privacy-first Android media converter: transcode video, audio and images, trim with a studio preview, and download direct links — entirely on-device, without uploading your files.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Daovert — On-Device Media Converter &amp; Downloader">
-  <meta property="og:description" content="Official support, privacy policy, and LGPL-2.1+ compliance portal for Daovert (dev.spacetone.daovert).">
+  <meta property="og:description" content="Convert video, audio and images entirely on your Android phone. No uploads, no accounts, no waiting on a server.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <style>
-    :root {
-      --bg: #070b18;
-      --surface: #0e162d;
-      --border: rgba(0, 229, 255, 0.22);
-      --cyan: #00e5ff;
-      --green: #34d399;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
+    :root{
+      --bg:#060a17; --surface:#0c1429; --surface2:#101b38;
+      --border:rgba(0,229,255,.18); --cyan:#00e5ff; --violet:#8b5cf6;
+      --green:#34d399; --text:#e6edf7; --muted:#9db0c9;
+      --grad:linear-gradient(92deg,var(--cyan),var(--violet));
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #101d3d 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      color: #ffffff;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      color: #ffffff;
-    }
-    .card p {
-      margin: 0 0 16px;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #04101f;
-      background: var(--cyan);
-      padding: 9px 14px;
-      border-radius: 9px;
-      align-self: flex-start;
-    }
-    .btn:hover { opacity: 0.9; }
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-    .info-box h2 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
-      color: #ffffff;
-    }
-    ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-    li { margin-bottom: 6px; }
-    a { color: var(--cyan); }
-    .nav {
-      margin-bottom: 18px;
-      font-size: 0.92rem;
-    }
-    .nav a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
-    footer {
-      margin-top: 32px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      background:
+        radial-gradient(900px 480px at 85% -10%,rgba(139,92,246,.28),transparent 60%),
+        radial-gradient(900px 520px at 8% -12%,rgba(0,229,255,.20),transparent 60%),
+        var(--bg);
+      color:var(--text);line-height:1.65;min-height:100vh}
+    a{color:var(--cyan)}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.92rem}
+    nav .brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.02em}
+    nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav .links a{color:var(--muted);text-decoration:none;margin-left:20px}
+    nav .links a:hover{color:#fff}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:44px 0 64px}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:20px}}
+    .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--cyan);background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.35);
+      padding:5px 12px;border-radius:999px;margin-bottom:18px}
+    h1{margin:0 0 16px;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.12;color:#fff}
+    h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.08rem;margin:0 0 8px;max-width:34rem}
+    .lead-id{color:var(--muted);font-size:.95rem;margin:0 0 28px;max-width:34rem}
+    .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:18px}
+    .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:1rem;color:#04101f;
+      background:var(--grad);padding:14px 26px;border-radius:12px;box-shadow:0 10px 30px rgba(0,229,255,.25)}
+    .btn:hover{opacity:.92}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+    .meta{color:var(--muted);font-size:.88rem}
+    .meta a{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .chip{font-size:.82rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.02)}
+    .chip b{color:#fff;font-weight:600}
+    /* phone mockup */
+    .phone{width:min(300px,80vw);margin:0 auto;aspect-ratio:393/840;max-height:600px;
+      background:#0a1122;border:1px solid rgba(0,229,255,.35);border-radius:38px;padding:14px;
+      box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02),0 0 60px rgba(139,92,246,.25);
+      display:flex;flex-direction:column;gap:12px;overflow:hidden}
+    .phone .notch{width:90px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);margin:2px auto 6px}
+    .phone .app-title{font-weight:800;color:#fff;font-size:1.05rem}
+    .phone .app-sub{color:var(--muted);font-size:.72rem;margin-top:-8px}
+    .tile{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:14px}
+    .tile .t{font-weight:700;color:#fff;font-size:.9rem}
+    .tile .d{color:var(--muted);font-size:.74rem}
+    .tile.hot{border-color:rgba(0,229,255,.55);background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(139,92,246,.14))}
+    .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+    .bar i{display:block;height:100%;width:72%;background:var(--grad);border-radius:99px}
+    .row{display:flex;gap:10px}.row .tile{flex:1}
+    .pill{display:inline-block;font-size:.68rem;font-weight:700;color:#04101f;background:var(--cyan);
+      border-radius:999px;padding:2px 9px;margin-top:8px}
+    .pill.v{background:var(--violet);color:#fff}
+    .phone .spacer{flex:1}
+    .tabbar{display:flex;justify-content:space-around;color:var(--muted);font-size:.66rem;
+      border-top:1px solid var(--border);padding-top:10px}
+    .tabbar b{color:var(--cyan)}
+    section{padding:34px 0}
+    h2.sec{font-size:1.7rem;color:#fff;margin:0 0 8px}
+    p.sec-sub{color:var(--muted);margin:0 0 26px;max-width:42rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .card .ico{font-size:1.5rem;line-height:1;margin-bottom:12px}
+    .card h3{margin:0 0 8px;font-size:1.05rem;color:#fff}
+    .card p{margin:0;color:var(--muted);font-size:.94rem}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:step}
+    .step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .step::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;
+      width:32px;height:32px;border-radius:50%;background:var(--grad);color:#04101f;font-weight:800;margin-bottom:12px}
+    .step h3{margin:0 0 6px;color:#fff;font-size:1rem}
+    .step p{margin:0;color:var(--muted);font-size:.94rem}
+    .privacy{background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(139,92,246,.10));
+      border:1px solid var(--border);border-radius:18px;padding:28px}
+    .privacy ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+    .privacy li{margin-bottom:6px}
+    .download{text-align:center;background:var(--surface);border:1px solid var(--border);
+      border-radius:18px;padding:36px 24px}
+    .download h2{margin:0 0 8px;color:#fff;font-size:1.6rem}
+    .download p{color:var(--muted);margin:0 auto 22px;max-width:36rem}
+    details{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+      padding:16px 20px;margin-bottom:12px}
+    summary{cursor:pointer;font-weight:600;color:#fff}
+    details p{color:var(--muted);margin:10px 0 0;font-size:.95rem}
+    footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.88rem}
+    footer a{color:var(--muted)}
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="nav">
-      <a href="../index.html">&larr; All Spacetone Projects</a>
-    </div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">Dao<span>vert</span></a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="../index.html">All Projects</a>
+      </div>
+    </nav>
 
-    <header>
-      <span class="badge">Android Utility &middot; dev.spacetone.daovert</span>
-      <h1>Daovert</h1>
-      <p class="subtitle">
-        Privacy-first multimedia converter (Video, Audio, Image), studio previewer, and direct HTTP/HTTPS &amp; HLS downloader for Android.
-      </p>
+    <header class="hero">
+      <div>
+        <span class="badge">Android · On-Device · No Uploads</span>
+        <h1>Convert video, audio &amp; images <span class="grad">right on your phone.</span></h1>
+        <p class="lead">Daovert transcodes your media locally with FFmpeg — no uploading personal files to a stranger's server, no accounts, no waiting in a queue. Pick a file, pick a preset, done.</p>
+        <p class="lead-id">Konversi video, audio, dan gambar langsung di HP Android kamu — tanpa upload, tanpa akun, file tetap di perangkatmu.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">⬇ Download APK — v1.0</a>
+          <a class="btn btn-ghost" href="#features">See features</a>
+        </div>
+        <p class="meta">Official signed <code>direct</code> release · arm64-v8a · Android 12+ · 21.58 MB ·
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 checksum</a></p>
+        <div class="chips">
+          <span class="chip"><b>100% on-device</b> conversion</span>
+          <span class="chip"><b>FFmpeg 7.1</b> engine</span>
+          <span class="chip"><b>Pro tools</b> via Unity Ads</span>
+          <span class="chip"><b>No account</b> needed</span>
+        </div>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="app-title">Daovert</div>
+        <div class="app-sub">Convert locally. Nothing leaves this phone.</div>
+        <div class="tile hot">
+          <div class="t">🎬 Video Converter</div>
+          <div class="d">MP4 · WebM · GIF · compress for chat apps</div>
+          <div class="bar"><i></i></div>
+          <span class="pill">Converting on-device… 72%</span>
+        </div>
+        <div class="row">
+          <div class="tile"><div class="t">🎵 Audio</div><div class="d">Video → MP3 / M4A</div></div>
+          <div class="tile"><div class="t">🖼️ Image</div><div class="d">Resize · WebP · JPG</div></div>
+        </div>
+        <div class="tile">
+          <div class="t">✂️ Studio Preview &amp; Trim</div>
+          <div class="d">Scrub the timeline, set in/out points</div>
+          <span class="pill v">libmpv preview</span>
+        </div>
+        <div class="tile">
+          <div class="t">⬇️ Downloader</div>
+          <div class="d">Direct HTTP/HTTPS &amp; HLS links</div>
+        </div>
+        <div class="spacer"></div>
+        <div class="tabbar"><b>Home</b><span>Convert</span><span>Queue</span><span>Settings</span></div>
+      </div>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <div>
-          <h2>Direct Download (Android APK)</h2>
-          <p>
-            Official signed <code>direct</code> release (<code>v1.0</code> &middot; <code>arm64-v8a</code> &middot; Android 12+ &middot; 21.58 MB). Pro tools unlocked via Unity Ads without Play Billing.
-          </p>
-        </div>
-        <div>
-          <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">Download APK (v1.0)</a>
-          <p style="margin: 10px 0 0; font-size: 0.84rem;">
-            <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">Release notes &amp; SHA-256 checksum</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>Privacy Policy</h2>
-          <p>
-            Details on on-device media processing, Storage Access Framework (SAF), Google AdMob &amp; UMP, Unity Ads (direct APK), and Google Play Billing.
-          </p>
-        </div>
-        <a class="btn" href="./privacy-policy.html">Read Privacy Policy</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>LGPL-2.1+ Notices &amp; Sources</h2>
-          <p>
-            Third-party attributions, build recipes, and corresponding source code information for dynamically linked FFmpeg 7.1 and libmpv.
-          </p>
-        </div>
-        <a class="btn" href="./lgpl-sources.html">View LGPL Sources</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <h2>Developer Support</h2>
-          <p>
-            Need help, want to report a bug, or have privacy / LGPL compliance inquiries? Reach the developer directly by email.
-          </p>
-        </div>
-        <a class="btn" href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
-      </article>
+    <section id="features">
+      <h2 class="sec">Everything a converter site does — minus the upload</h2>
+      <p class="sec-sub">Online converters make you send your files to their servers first. Daovert runs the same FFmpeg engine locally, so your media never leaves your device.</p>
+      <div class="grid">
+        <article class="card"><div class="ico">🎬</div><h3>Video conversion</h3>
+          <p>Transcode video with adaptive presets, compress oversized clips for messaging apps, or turn a moment into an animated GIF.</p></article>
+        <article class="card"><div class="ico">🎵</div><h3>Audio extraction</h3>
+          <p>Pull the soundtrack out of any video, or convert between audio formats — locally, in seconds.</p></article>
+        <article class="card"><div class="ico">🖼️</div><h3>Image tools</h3>
+          <p>Resize and re-encode images to modern formats like WebP without a single upload.</p></article>
+        <article class="card"><div class="ico">✂️</div><h3>Studio preview &amp; trim</h3>
+          <p>Inspect video and audio timelines on-device with libmpv and trim exactly the part you need.</p></article>
+        <article class="card"><div class="ico">⬇️</div><h3>Direct &amp; HLS downloader</h3>
+          <p>Download user-entered direct HTTP/HTTPS media links and supported non-DRM HLS playlists.</p></article>
+        <article class="card"><div class="ico">🗂️</div><h3>Queue &amp; batch</h3>
+          <p>Line up multiple jobs — including WebM batches — and let Daovert work through them.</p></article>
+      </div>
     </section>
 
-    <section class="info-box">
-      <h2>Core Capabilities &amp; Transparency</h2>
-      <ul>
-        <li><strong>On-Device Media Conversion:</strong> Transcodes video (including animated GIF), audio, and images locally on your device via AndroidX Media3 and dynamically linked FFmpeg 7.1 without uploading personal media files.</li>
-        <li><strong>Studio Preview &amp; Trim:</strong> Inspects video and audio timelines directly on-device using <code>libmpv</code>.</li>
-        <li><strong>Scoped Storage (SAF):</strong> Operates strictly within files and folders explicitly selected via Android's Storage Access Framework.</li>
-        <li><strong>Direct &amp; HLS Downloader:</strong> Downloads user-entered direct HTTP/HTTPS media links and supported non-DRM HLS playlists.</li>
-        <li><strong>Monetization &amp; Consent:</strong> Google Play releases use Google AdMob with Google UMP privacy consent and optional <code>Daovert Pro</code> upgrades via Google Play Billing. Direct APK distributions use Unity Ads with Pro features unlocked directly.</li>
-      </ul>
+    <section>
+      <h2 class="sec">How it works</h2>
+      <p class="sec-sub">Three steps, zero servers.</p>
+      <div class="steps">
+        <div class="step"><h3>Pick a file</h3><p>Choose media through Android's Storage Access Framework — Daovert only ever sees files you explicitly select.</p></div>
+        <div class="step"><h3>Pick a preset</h3><p>Adaptive presets tuned for sharing, quality, or size — or dial in the settings yourself.</p></div>
+        <div class="step"><h3>Convert on-device</h3><p>Media3 and FFmpeg 7.1 do the work on your phone. The result lands back in your storage.</p></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="privacy">
+        <h2 class="sec">Privacy by architecture</h2>
+        <ul>
+          <li><strong>On-device processing:</strong> conversion happens locally via AndroidX Media3 and dynamically linked FFmpeg 7.1 — personal media files are never uploaded.</li>
+          <li><strong>Scoped storage (SAF):</strong> Daovert operates strictly within files and folders you explicitly select.</li>
+          <li><strong>Transparent monetization:</strong> Google Play releases use AdMob with UMP consent and optional Daovert Pro via Play Billing. This direct APK unlocks Pro tools via Unity Ads instead — no Play Billing required.</li>
+        </ul>
+        <p style="margin:18px 0 0"><a href="./privacy-policy.html">Read the full Privacy Policy →</a> ·
+          <a href="./lgpl-sources.html">LGPL-2.1+ notices &amp; sources →</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="download">
+        <h2>Get Daovert v1.0</h2>
+        <p>Free direct APK for arm64 Android 12+ phones (21.58 MB). Pro tools are unlocked by watching Unity Ads — no payment, no account.</p>
+        <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">⬇ Download APK (v1.0)</a>
+        <p class="meta" style="margin-top:14px">Verify your download with the
+          <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">SHA-256 checksum in the release notes</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec">FAQ</h2>
+      <p class="sec-sub">Short answers, no fine print.</p>
+      <details><summary>Does Daovert upload my files?</summary>
+        <p>No. Conversion, preview, and trimming all run on your device. The only network activity is ads/consent and downloads you explicitly start.</p></details>
+      <details><summary>Why install an APK instead of Google Play?</summary>
+        <p>The direct build unlocks Pro tools through Unity Ads without Play Billing. It is signed by the developer — verify the SHA-256 checksum in the release notes before installing.</p></details>
+      <details><summary>Which phones are supported?</summary>
+        <p>Android 12 or newer on arm64-v8a devices, which covers nearly all modern Android phones.</p></details>
+      <details><summary>Is FFmpeg used legally?</summary>
+        <p>Yes. FFmpeg 7.1 and libmpv are dynamically linked under LGPL-2.1+; attributions, build recipes, and corresponding source information are published on the <a href="./lgpl-sources.html">LGPL sources page</a>.</p></details>
+      <details><summary>How do I report a bug?</summary>
+        <p>Email the developer directly at <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a> — bug reports, privacy questions, and LGPL inquiries are all welcome.</p></details>
     </section>
 
     <footer>
-      &copy; 2026 Daovert &middot;
-      <a href="./privacy-policy.html">Privacy Policy</a> &middot;
-      <a href="./lgpl-sources.html">LGPL-2.1+ Sources</a> &middot;
-      <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
+      © 2026 Daovert · dev.spacetone.daovert<br>
+      <a href="./privacy-policy.html">Privacy Policy</a> ·
+      <a href="./lgpl-sources.html">LGPL-2.1+ Sources</a> ·
+      <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a> ·
+      <a href="../index.html">All Spacetone Projects</a>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
