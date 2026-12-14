@@ -3,205 +3,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spacetone — Android Apps &amp; Developer Portal</title>
-  <meta name="description" content="Official developer portal, app directory, privacy policies, and support for Spacetone Android applications.">
+  <title>Spacetone — Privacy-First Android Apps</title>
+  <meta name="description" content="Spacetone builds privacy-first Android apps that work on your device, not on someone else's server. Download Daovert and explore the app catalog.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spacetone — Android Apps &amp; Developer Portal">
-  <meta property="og:description" content="Official developer portal, app directory, privacy policies, and support for Spacetone Android applications.">
+  <meta property="og:title" content="Spacetone — Privacy-First Android Apps">
+  <meta property="og:description" content="Independent Android studio. On-device tools, no accounts, no uploads.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
-    :root {
-      --bg: #070b18;
-      --surface: #0e162d;
-      --border: rgba(0, 229, 255, 0.22);
-      --cyan: #00e5ff;
-      --green: #34d399;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
+    :root{
+      --bg:#060a17; --surface:#0c1429; --surface2:#101b38;
+      --border:rgba(0,229,255,.18); --cyan:#00e5ff; --violet:#8b5cf6;
+      --green:#34d399; --text:#e6edf7; --muted:#9db0c9;
+      --grad:linear-gradient(92deg,var(--cyan),var(--violet));
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #101d3d 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      color: #ffffff;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .section-title {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
-      color: #ffffff;
-      letter-spacing: 0.02em;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .card-meta {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--green);
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: #ffffff;
-    }
-    .card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: #04101f;
-      background: var(--cyan);
-      padding: 9px 14px;
-      border-radius: 9px;
-    }
-    .btn:hover { opacity: 0.9; }
-    .sub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-    .info-box h2 {
-      margin: 0 0 10px;
-      font-size: 1.1rem;
-      color: #ffffff;
-    }
-    .info-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    a { color: var(--cyan); }
-    footer {
-      margin-top: 32px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      background:
+        radial-gradient(900px 480px at 85% -10%,rgba(139,92,246,.28),transparent 60%),
+        radial-gradient(900px 520px at 8% -12%,rgba(0,229,255,.20),transparent 60%),
+        var(--bg);
+      color:var(--text);line-height:1.65;min-height:100vh}
+    a{color:var(--cyan)}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.92rem}
+    nav .brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;letter-spacing:.02em}
+    nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav .links a{color:var(--muted);text-decoration:none;margin-left:20px}
+    nav .links a:hover{color:#fff}
+    .hero{text-align:center;padding:56px 0 40px}
+    .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--cyan);background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.35);
+      padding:5px 12px;border-radius:999px;margin-bottom:18px}
+    h1{margin:0 auto 16px;font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.12;color:#fff;max-width:46rem}
+    h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.08rem;margin:0 auto 8px;max-width:38rem}
+    .lead-id{color:var(--muted);font-size:.95rem;margin:0 auto 28px;max-width:38rem}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .chip{font-size:.82rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.02)}
+    .chip b{color:#fff;font-weight:600}
+    section{padding:34px 0}
+    h2.sec{font-size:1.7rem;color:#fff;margin:0 0 8px}
+    p.sec-sub{color:var(--muted);margin:0 0 26px;max-width:42rem}
+    .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .app{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;
+      display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+    .app:hover{border-color:rgba(0,229,255,.5);transform:translateY(-3px)}
+    .app .head{display:flex;align-items:center;gap:16px}
+    .app .icon{width:60px;height:60px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;
+      font-size:1.7rem;background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(139,92,246,.22));
+      border:1px solid rgba(0,229,255,.4)}
+    .app h3{margin:0;font-size:1.3rem;color:#fff}
+    .app .pkg{color:var(--muted);font-size:.8rem}
+    .app .status{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--green);border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.10);
+      padding:4px 10px;border-radius:999px;white-space:nowrap}
+    .app p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:.74rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;color:#04101f;
+      background:var(--grad);padding:11px 22px;border-radius:11px;box-shadow:0 8px 24px rgba(0,229,255,.22)}
+    .btn:hover{opacity:.92}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+    .sub-links{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem}
+    .sub-links a{color:var(--muted)}
+    .app.soon{border-style:dashed;opacity:.75}
+    .app.soon .icon{background:rgba(255,255,255,.04);border-color:var(--border)}
+    .app.soon .status{color:var(--muted);border-color:var(--border);background:transparent}
+    .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .card .ico{font-size:1.5rem;line-height:1;margin-bottom:12px}
+    .card h3{margin:0 0 8px;font-size:1.05rem;color:#fff}
+    .card p{margin:0;color:var(--muted);font-size:.94rem}
+    .support{background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(139,92,246,.10));
+      border:1px solid var(--border);border-radius:18px;padding:28px;text-align:center}
+    .support h2{margin:0 0 8px;color:#fff;font-size:1.5rem}
+    .support p{color:var(--muted);margin:0 auto 20px;max-width:36rem}
+    footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.88rem}
+    footer a{color:var(--muted)}
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <span class="badge">Spacetone &middot; Android Developer Portal</span>
-      <h1>Spacetone</h1>
-      <p class="subtitle">
-        Independent Android software studio building privacy-first media and utility apps.
-      </p>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./index.html">Space<span>tone</span></a>
+      <div class="links">
+        <a href="#apps">Apps</a>
+        <a href="#principles">Principles</a>
+        <a href="#support">Support</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Independent Android Studio</span>
+      <h1>Apps that work on your phone, <span class="grad">not on someone else's server.</span></h1>
+      <p class="lead">Spacetone builds privacy-first Android utilities: on-device processing, no accounts, and honest monetization. Download direct APKs below — every release is signed and checksummed.</p>
+      <p class="lead-id">Aplikasi Android yang memproses semuanya langsung di HP kamu — tanpa upload, tanpa akun.</p>
+      <div class="chips">
+        <span class="chip"><b>On-device</b> first</span>
+        <span class="chip"><b>No accounts</b></span>
+        <span class="chip"><b>Signed APKs</b> + SHA-256</span>
+        <span class="chip"><b>Open</b> about ads &amp; licenses</span>
+      </div>
     </header>
 
-    <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="section-title">Published &amp; Active Projects</h2>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <div class="card-meta">Android Utility &middot; dev.spacetone.daovert</div>
-            <h2>Daovert</h2>
-            <p>
-              On-device multimedia converter (Video, Audio, Image), studio previewer, and direct HTTP/HTTPS &amp; HLS downloader built with AndroidX Media3, dynamically linked FFmpeg 7.1, and libmpv.
-            </p>
+    <section id="apps">
+      <h2 class="sec">App catalog</h2>
+      <p class="sec-sub">Every Spacetone app, in one place. New releases land here first.</p>
+      <div class="apps">
+
+        <article class="app">
+          <div class="head">
+            <div class="icon">🔄</div>
+            <div>
+              <h3>Daovert</h3>
+              <div class="pkg">dev.spacetone.daovert · v1.0 · 21.58 MB</div>
+            </div>
+            <span class="status">Released</span>
           </div>
-          <div>
-            <div class="actions">
-              <a class="btn" href="./daovert/index.html">Open Daovert Portal</a>
-            </div>
-            <div class="sub-links" style="margin-top: 12px;">
-              <a href="./daovert/privacy-policy.html">Privacy Policy</a>
-              <a href="./daovert/lgpl-sources.html">LGPL-2.1+ Sources</a>
-            </div>
+          <p>Convert video, audio, and images entirely on-device with FFmpeg 7.1. Studio preview &amp; trim, queue &amp; batch jobs, and a direct HTTP/HTTPS &amp; HLS downloader — without uploading your files anywhere.</p>
+          <div class="tags">
+            <span class="tag">Video converter</span><span class="tag">MP3 extract</span>
+            <span class="tag">GIF maker</span><span class="tag">Trim studio</span>
+            <span class="tag">Downloader</span><span class="tag">Android 12+</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/spacetone/spacetone.github.io/releases/download/daovert-direct-v1.0/Daovert-v1.0-direct-arm64-v8a.apk">⬇ Download APK</a>
+            <a class="btn btn-ghost" href="./daovert/index.html">App page</a>
+          </div>
+          <div class="sub-links">
+            <a href="./daovert/privacy-policy.html">Privacy Policy</a>
+            <a href="./daovert/lgpl-sources.html">LGPL-2.1+ Sources</a>
+            <a href="https://github.com/spacetone/spacetone.github.io/releases/tag/daovert-direct-v1.0" target="_blank" rel="noopener noreferrer">Release notes &amp; checksum</a>
           </div>
         </article>
 
         <!--
-          To add a future project without affecting existing apps:
+          To add a future app without affecting existing apps:
           1. Create a dedicated subfolder: /<app-slug>/ (with index.html & privacy-policy.html)
-          2. Add a new <article class="card"> block here linking to ./<app-slug>/
+          2. Copy the <article class="app"> block above, update icon, name, package,
+             version, description, tags, download link, and sub-links.
+          3. Publish the APK as a GitHub Release asset and link it from the card.
         -->
+        <article class="app soon" aria-hidden="true">
+          <div class="head">
+            <div class="icon">✨</div>
+            <div>
+              <h3>Next app</h3>
+              <div class="pkg">In development</div>
+            </div>
+            <span class="status">Coming soon</span>
+          </div>
+          <p>More on-device tools are in the works. This space is reserved for the next Spacetone release — same rules: local processing, no accounts, honest ads.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">On-device</span><span class="tag">Privacy-first</span></div>
+          <div class="actions">
+            <a class="btn btn-ghost" href="mailto:spacetone.dev@gmail.com?subject=Notify%20me%20about%20new%20Spacetone%20apps">Get notified by email</a>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section class="info-box">
-      <h2>Developer Support &amp; Inquiries</h2>
-      <p>
-        For app support, bug reports, privacy requests, or third-party license compliance inquiries across any Spacetone application, please contact
-        <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>.
-      </p>
+    <section id="principles">
+      <h2 class="sec">How Spacetone builds</h2>
+      <p class="sec-sub">Three rules every app here follows.</p>
+      <div class="principles">
+        <article class="card"><div class="ico">📱</div><h3>On-device first</h3>
+          <p>If it can run on your phone, it does. Your files are processed locally and never uploaded to a server.</p></article>
+        <article class="card"><div class="ico">🔐</div><h3>Least access</h3>
+          <p>Apps touch only the files you explicitly pick, through Android's Storage Access Framework. No broad storage permissions.</p></article>
+        <article class="card"><div class="ico">🧾</div><h3>Honest &amp; verifiable</h3>
+          <p>Signed releases with published SHA-256 checksums, clear ad disclosures, and open-source license notices for every bundled library.</p></article>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="support">
+        <h2>Developer support</h2>
+        <p>Bug reports, feature requests, privacy questions, or license compliance inquiries for any Spacetone app — write directly to the developer.</p>
+        <a class="btn" href="mailto:spacetone.dev@gmail.com">✉️ spacetone.dev@gmail.com</a>
+      </div>
     </section>
 
     <footer>
-      &copy; 2026 Spacetone &middot; <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
+      © 2026 Spacetone · Independent Android software studio<br>
+      <a href="./daovert/index.html">Daovert</a> ·
+      <a href="./daovert/privacy-policy.html">Privacy Policy</a> ·
+      <a href="mailto:spacetone.dev@gmail.com">spacetone.dev@gmail.com</a>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
